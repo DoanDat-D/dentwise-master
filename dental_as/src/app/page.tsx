@@ -1,0 +1,46 @@
+import { currentUser } from "@clerk/nextjs/server";
+import { redirect } from "next/navigation";
+import CTA from "../components/landing/CTA";
+import Footer from "../components/landing/Footer";
+import Headers from "../components/landing/Headers";
+import Hero from "../components/landing/Hero";
+import HowItWorks from "../components/landing/HowItWorks";
+import PricingSection from "../components/landing/PricingSection";
+import WhatToAsk from "../components/landing/WhatToAsk";
+
+export default async function Home() {
+<<<<<<< HEAD
+  let user: Awaited<ReturnType<typeof currentUser>> | null = null;
+  try {
+    user = await currentUser();
+  } catch (error) {
+    // If Clerk API fails, continue without redirecting
+    console.error("Clerk API error in Home:", error);
+    user = null;
+  }
+
+=======
+  let user;
+  try {
+    user = await currentUser();
+  } catch (error) {
+    console.error("Clerk API error:", error);
+    // If Clerk API fails, continue without user (show landing page)
+    user = null;
+  }
+>>>>>>> 3510605e54532861a01d121c1c1e5e22607efb62
+  if (user) redirect("/dashboard");
+  return (
+    <div className="min-h-screen bg-background">
+      <Headers />
+      <Hero />
+      <HowItWorks />
+      <WhatToAsk />
+      <PricingSection />
+      <CTA />
+      <Footer />
+    </div>
+  );
+}
+
+//34:38
